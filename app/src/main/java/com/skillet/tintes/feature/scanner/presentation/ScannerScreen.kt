@@ -71,6 +71,13 @@ fun ScannerScreen(
         }
     }
 
+    // Alerta sonora y vibración en caso de error o producto no registrado / sin stock
+    LaunchedEffect(uiState.dialogo) {
+        if (uiState.dialogo is DialogoVenta.Error || uiState.dialogo is DialogoVenta.SinStock) {
+            ScannerFeedbackHelper.playErrorBeepAndVibrate(context)
+        }
+    }
+
     if (showThemeDialog) {
         ThemeDialog(
             currentThemeMode = currentTheme,
@@ -173,13 +180,13 @@ fun ScannerScreen(
                         if (isDark) CriticalRedBgDark else CriticalRedBg,
                         if (isDark) CriticalRedTextDark else CriticalRedText,
                         if (isDark) CriticalRedBorderDark else CriticalRedBorder,
-                        "⚠️ Sin Stock Disponible"
+                        "⚠️ ¡SIN STOCK EN SUCURSAL!"
                     )
                     is DialogoVenta.Error -> Quadruple(
-                        if (isDark) WarningAmberBgDark else WarningAmberBg,
-                        if (isDark) WarningAmberTextDark else WarningAmberText,
-                        if (isDark) WarningAmberBorderDark else WarningAmberBorder,
-                        "❌ Atención"
+                        if (isDark) CriticalRedBgDark else CriticalRedBg,
+                        if (isDark) CriticalRedTextDark else CriticalRedText,
+                        if (isDark) CriticalRedBorderDark else CriticalRedBorder,
+                        "❌ ¡NO SE ENCONTRÓ EL PRODUCTO!"
                     )
                 }
 
@@ -191,10 +198,11 @@ fun ScannerScreen(
                 ) {
                     Text(
                         text = titleText,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp,
-                        color = textColor
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 17.sp,
+                        color = textColor,
+                        textAlign = TextAlign.Center
                     )
                 }
             },
@@ -209,37 +217,41 @@ fun ScannerScreen(
                             ) {
                                 Text(
                                     text = dialogo.marca.uppercase(),
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Black,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                             Text(
                                 text = dialogo.tono,
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
+                                style = MaterialTheme.typography.headlineMedium,
+                                fontSize = 24.sp,
+                                fontWeight = FontWeight.Black,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Spacer(modifier = Modifier.height(10.dp))
                             Text(
                                 text = "Se ha descontado 1 pieza del inventario.",
-                                style = MaterialTheme.typography.bodyMedium,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                            Spacer(modifier = Modifier.height(10.dp))
+                            Spacer(modifier = Modifier.height(12.dp))
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
                                 color = if (isDark) SuccessGreenBgDark else SuccessGreenBg,
-                                border = BorderStroke(1.dp, if (isDark) SuccessGreenBorderDark else SuccessGreenBorder),
+                                border = BorderStroke(1.5.dp, if (isDark) SuccessGreenBorderDark else SuccessGreenBorder),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Text(
                                     text = "Quedan en existencia: ${dialogo.stockRestante} piezas",
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 14.sp,
-                                    color = if (isDark) SuccessGreenTextDark else SuccessGreenText
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                                    fontWeight = FontWeight.ExtraBold,
+                                    fontSize = 16.sp,
+                                    color = if (isDark) SuccessGreenTextDark else SuccessGreenText,
+                                    textAlign = TextAlign.Center
                                 )
                             }
                         }
@@ -269,25 +281,36 @@ fun ScannerScreen(
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
                                 color = if (isDark) CriticalRedBgDark else CriticalRedBg,
-                                border = BorderStroke(1.dp, if (isDark) CriticalRedBorderDark else CriticalRedBorder),
+                                border = BorderStroke(1.5.dp, if (isDark) CriticalRedBorderDark else CriticalRedBorder),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Text(
-                                    text = "No se puede registrar la venta porque el stock actual en esta sucursal es 0.",
-                                    modifier = Modifier.padding(12.dp),
-                                    fontWeight = FontWeight.SemiBold,
-                                    fontSize = 13.sp,
-                                    color = if (isDark) CriticalRedTextDark else CriticalRedText
+                                    text = "No se puede registrar la venta porque el stock actual en esta sucursal es 0 piezas.",
+                                    modifier = Modifier.padding(14.dp),
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 15.sp,
+                                    color = if (isDark) CriticalRedTextDark else CriticalRedText,
+                                    textAlign = TextAlign.Center
                                 )
                             }
                         }
                     }
                     is DialogoVenta.Error -> {
-                        Text(
-                            text = dialogo.mensaje,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = if (isDark) CriticalRedBgDark else CriticalRedBg,
+                            border = BorderStroke(1.5.dp, if (isDark) CriticalRedBorderDark else CriticalRedBorder),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                text = dialogo.mensaje,
+                                modifier = Modifier.padding(16.dp),
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = if (isDark) CriticalRedTextDark else CriticalRedText,
+                                textAlign = TextAlign.Center
+                            )
+                        }
                     }
                 }
             },
@@ -319,7 +342,9 @@ fun ScannerScreen(
                     }
 
                     Button(
-                        onClick = { viewModel.cerrarDialogo() },
+                        onClick = {
+                            viewModel.cerrarDialogoYReabrirCamara()
+                        },
                         shape = RoundedCornerShape(10.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = when (dialogo) {
@@ -330,7 +355,11 @@ fun ScannerScreen(
                             contentColor = Color.White
                         )
                     ) {
-                        Text("Aceptar", fontWeight = FontWeight.Bold)
+                        Text(
+                            text = if (dialogo is DialogoVenta.Exito) "📷 Escanear Siguiente" else "Aceptar",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp
+                        )
                     }
                 }
             }
@@ -352,29 +381,24 @@ fun ScannerScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Text(
-                                    text = "Control de Mostrador",
-                                    style = MaterialTheme.typography.titleLarge,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
                                 Surface(
-                                    shape = RoundedCornerShape(6.dp),
-                                    color = if (isDark) BrandOrangeDarkContainer else BrandOrangeLight,
-                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
+                                    shape = RoundedCornerShape(8.dp),
+                                    color = BrandOrange,
+                                    modifier = Modifier.padding(vertical = 2.dp)
                                 ) {
                                     Text(
-                                        text = "📍 $nombreSucursal",
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.primary
+                                        text = "📍 SUCURSAL ${nombreSucursal.uppercase()}",
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Black,
+                                        color = Color.White
                                     )
                                 }
                             }
                             Text(
-                                text = "Escáner de salidas e inventario",
+                                text = "Control de Mostrador (Escáner de Ventas)",
                                 style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }

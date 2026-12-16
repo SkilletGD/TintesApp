@@ -65,4 +65,34 @@ object ScannerFeedbackHelper {
             // Ignorar
         }
     }
+
+    /**
+     * Emite un tono fuerte de alerta de error (doble pitido bajo) y doble vibración cuando un producto no existe o hay un fallo.
+     */
+    fun playErrorBeepAndVibrate(context: Context) {
+        try {
+            val toneGen = ToneGenerator(AudioManager.STREAM_MUSIC, 100)
+            toneGen.startTone(ToneGenerator.TONE_PROP_NACK, 300)
+        } catch (_: Exception) {
+            // Ignorar
+        }
+
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val vibratorManager = context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
+                vibratorManager?.defaultVibrator?.vibrate(
+                    VibrationEffect.createWaveform(longArrayOf(0, 200, 100, 300), -1)
+                )
+            } else {
+                @Suppress("DEPRECATION")
+                val vibrator = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+                if (vibrator?.hasVibrator() == true) {
+                    @Suppress("DEPRECATION")
+                    vibrator.vibrate(longArrayOf(0, 200, 100, 300), -1)
+                }
+            }
+        } catch (_: Exception) {
+            // Ignorar
+        }
+    }
 }

@@ -31,6 +31,10 @@ class ScannerViewModel(
         _uiState.value = _uiState.value.copy(dialogo = null)
     }
 
+    fun cerrarDialogoYReabrirCamara() {
+        _uiState.value = _uiState.value.copy(dialogo = null, camaraAbierta = true)
+    }
+
     fun limpiarMensajeToast() {
         _uiState.value = _uiState.value.copy(mensajeToast = null)
     }

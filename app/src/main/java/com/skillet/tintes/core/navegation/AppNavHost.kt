@@ -12,6 +12,7 @@ import androidx.navigation.compose.*
 import com.skillet.tintes.core.theme.ThemePreferences
 import com.skillet.tintes.feature.resurtido.presentation.ResurtidoScreen
 import com.skillet.tintes.feature.scanner.presentation.ScannerScreen
+import com.skillet.tintes.feature.sin_surtir.presentation.SinSurtirScreen
 import com.skillet.tintes.ui.theme.BrandOrange
 import org.koin.compose.koinInject
 
@@ -63,11 +64,11 @@ fun AppNavHost(
                             )
                         },
                         colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = BrandOrange,
+                            selectedIconColor = MaterialTheme.colorScheme.onPrimary,
                             selectedTextColor = BrandOrange,
-                            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            indicatorColor = BrandOrange,
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                         )
                     )
                     NavigationBarItem(
@@ -97,11 +98,45 @@ fun AppNavHost(
                             )
                         },
                         colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = BrandOrange,
+                            selectedIconColor = MaterialTheme.colorScheme.onPrimary,
                             selectedTextColor = BrandOrange,
-                            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            indicatorColor = BrandOrange,
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                        )
+                    )
+                    NavigationBarItem(
+                        selected = currentRoute == Screen.SinDespachar.route,
+                        onClick = {
+                            if (currentRoute != Screen.SinDespachar.route) {
+                                navController.navigate(Screen.SinDespachar.route) {
+                                    popUpTo(navController.graph.startDestinationId) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            }
+                        },
+                        label = {
+                            Text(
+                                text = "Sin Surtir",
+                                fontWeight = if (currentRoute == Screen.SinDespachar.route) FontWeight.Bold else FontWeight.Medium,
+                                fontSize = 12.sp
+                            )
+                        },
+                        icon = {
+                            Text(
+                                text = "📋",
+                                fontSize = 18.sp
+                            )
+                        },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                            selectedTextColor = BrandOrange,
+                            indicatorColor = BrandOrange,
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                         )
                     )
                 }
@@ -121,6 +156,12 @@ fun AppNavHost(
             }
             composable(Screen.Resurtido.route) {
                 ResurtidoScreen(
+                    sucursalId = sucursalId,
+                    themePreferences = themePreferences
+                )
+            }
+            composable(Screen.SinDespachar.route) {
+                SinSurtirScreen(
                     sucursalId = sucursalId,
                     themePreferences = themePreferences
                 )

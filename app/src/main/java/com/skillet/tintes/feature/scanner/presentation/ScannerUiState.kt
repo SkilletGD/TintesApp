@@ -14,7 +14,7 @@ sealed interface DialogoVenta {
 
 
 data class ScannerUiState(
-    val camaraAbierta: Boolean = false,
+    val camaraAbierta: Boolean = true, // Abrir cámara de inmediato al entrar
     val procesando: Boolean = false,
     val deshaciendoVenta: Boolean = false,
     val dialogo: DialogoVenta? = null,

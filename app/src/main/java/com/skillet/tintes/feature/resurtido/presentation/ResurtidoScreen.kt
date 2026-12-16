@@ -75,29 +75,24 @@ fun ResurtidoScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Text(
-                                    text = "Recepción de Mercancía",
-                                    style = MaterialTheme.typography.titleLarge,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
                                 Surface(
-                                    shape = RoundedCornerShape(6.dp),
-                                    color = if (isDark) BrandOrangeDarkContainer else BrandOrangeLight,
-                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
+                                    shape = RoundedCornerShape(8.dp),
+                                    color = BrandOrange,
+                                    modifier = Modifier.padding(vertical = 2.dp)
                                 ) {
                                     Text(
-                                        text = "📍 $nombreSucursal",
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.primary
+                                        text = "📍 SUCURSAL ${nombreSucursal.uppercase()}",
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Black,
+                                        color = Color.White
                                     )
                                 }
                             }
                             Text(
-                                text = "Registro de entradas al inventario",
+                                text = "Recepción de Mercancía (Entradas)",
                                 style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -324,9 +319,10 @@ fun ResurtidoScreen(
                                         ) {
                                             Text(
                                                 text = item.dto.marca.uppercase(),
-                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
                                                 style = MaterialTheme.typography.labelSmall,
-                                                fontWeight = FontWeight.Bold,
+                                                fontSize = 13.sp,
+                                                fontWeight = FontWeight.ExtraBold,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
                                         }
@@ -334,8 +330,9 @@ fun ResurtidoScreen(
                                         // Nombre / Tono
                                         Text(
                                             text = item.dto.tono,
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold,
+                                            style = MaterialTheme.typography.titleLarge,
+                                            fontSize = 20.sp,
+                                            fontWeight = FontWeight.Black,
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
 
@@ -370,9 +367,9 @@ fun ResurtidoScreen(
                                         ) {
                                             Text(
                                                 text = badgeLabel,
-                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                                                style = MaterialTheme.typography.bodySmall,
-                                                fontWeight = FontWeight.SemiBold,
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                fontWeight = FontWeight.Bold,
                                                 color = badgeText
                                             )
                                         }
@@ -383,16 +380,16 @@ fun ResurtidoScreen(
                                     // Contadores numéricos de recepción [-] [0] [+]
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
                                     ) {
                                         OutlinedButton(
                                             onClick = { viewModel.modificarCantidad(item.dto.codigoBarras, -1) },
                                             enabled = item.cantidadARecibir > 0,
-                                            modifier = Modifier.size(38.dp),
+                                            modifier = Modifier.size(44.dp),
                                             shape = RoundedCornerShape(8.dp),
                                             contentPadding = PaddingValues(0.dp),
                                             border = BorderStroke(
-                                                1.dp,
+                                                1.5.dp,
                                                 if (item.cantidadARecibir > 0) BrandOrange else MaterialTheme.colorScheme.outline
                                             ),
                                             colors = ButtonDefaults.outlinedButtonColors(
@@ -402,28 +399,28 @@ fun ResurtidoScreen(
                                         ) {
                                             Text(
                                                 text = "-",
-                                                fontSize = 20.sp,
-                                                fontWeight = FontWeight.Bold
+                                                fontSize = 22.sp,
+                                                fontWeight = FontWeight.Black
                                             )
                                         }
 
                                         Box(
                                             modifier = Modifier
-                                                .widthIn(min = 36.dp)
+                                                .widthIn(min = 38.dp)
                                                 .padding(horizontal = 4.dp),
                                             contentAlignment = Alignment.Center
                                         ) {
                                             Text(
                                                 text = "${item.cantidadARecibir}",
-                                                fontSize = 18.sp,
-                                                fontWeight = FontWeight.Bold,
+                                                fontSize = 20.sp,
+                                                fontWeight = FontWeight.Black,
                                                 color = if (estaSeleccionado) BrandOrange else MaterialTheme.colorScheme.onSurface
                                             )
                                         }
 
                                         Button(
                                             onClick = { viewModel.modificarCantidad(item.dto.codigoBarras, 1) },
-                                            modifier = Modifier.size(38.dp),
+                                            modifier = Modifier.size(44.dp),
                                             shape = RoundedCornerShape(8.dp),
                                             contentPadding = PaddingValues(0.dp),
                                             colors = ButtonDefaults.buttonColors(
@@ -433,8 +430,8 @@ fun ResurtidoScreen(
                                         ) {
                                             Text(
                                                 text = "+",
-                                                fontSize = 20.sp,
-                                                fontWeight = FontWeight.Bold
+                                                fontSize = 22.sp,
+                                                fontWeight = FontWeight.Black
                                             )
                                         }
                                     }
